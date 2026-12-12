@@ -29,6 +29,15 @@ export function NO(ip: Input): boolean {
 	return tap(ip, UIButtonOptional.cancel, false) || tap(ip, UIButton.escape, false);
 }
 
+/**
+ * Cancel alone, without escape — for a screen that gives escape (a pad's START) a meaning of its
+ * own. `NO` there would make one press do both: open the screen's menu *and* take back whatever
+ * the player last chose.
+ */
+export function CANCEL(ip: Input): boolean {
+	return tap(ip, UIButtonOptional.cancel, false);
+}
+
 export function PAUSE(ip: Input): boolean {
 	return tap(ip, UIButton.escape, false);
 }

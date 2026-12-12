@@ -87,8 +87,13 @@ export default class VirtualGamepadMaster extends InputDeviceMaster implements I
 
 	//connection================================================================
 
-	public connect(index: number = 0): void {
-		if (this.pads[index]) return;
+	/**
+	 * Bring a pad into being. Returns true when this call created it and false when it was already
+	 * there — so that whoever only *joined* a pad an application had connected does not take it
+	 * away again on its own way out.
+	 */
+	public connect(index: number = 0): boolean {
+		if (this.pads[index]) return false;
 		const buttons: Record<string, Button> = {};
 		for (const name of VIRTUAL_BUTTON_NAMES) buttons[name] = new Button();
 		this.pads[index] = {
@@ -101,6 +106,7 @@ export default class VirtualGamepadMaster extends InputDeviceMaster implements I
 		};
 		this.resetDefault(index);
 		this.emit("add", index);
+		return true;
 	}
 
 	public disconnect(index: number = 0): void {

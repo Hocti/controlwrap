@@ -50,6 +50,14 @@ describe('VirtualGamepadMaster', () => {
 		expect(ip.mixedDpad!.numpad).toBe(5);
 	});
 
+	it('connect says whether it created the pad, so a joiner does not take an existing one away', () => {
+		expect(m.connect(0)).toBe(false);
+		expect(m.connect(3)).toBe(true);
+		expect(m.getIndexs()).toContain(3);
+		m.disconnect(3);
+		expect(m.getIndexs()).not.toContain(3);
+	});
+
 	it('not connected → not in flush result', () => {
 		m.disconnect(0);
 		expect(Object.keys(m.flushAll())).toHaveLength(0);

@@ -135,10 +135,13 @@ export default class KeyboardMaster extends InputDeviceMaster implements IContro
 
 	private onKeyDown(event: KeyboardEvent): void {
 		const keyCode = this.kbEventToKey(event);
-		if (keyCode && !event.repeat) {
-			if (this.customStopEventFn ? this.customStopEventFn(event) : ignoreFunction.indexOf(keyCode) >= 0) {
-				stopEvent(event);
-			}
+		if (!keyCode) return;
+		// Before the repeat check, not inside it: the browser repeats a held key, and a repeated Tab
+		// left to its default moves the document's focus exactly as the first one would have.
+		if (this.customStopEventFn ? this.customStopEventFn(event) : ignoreFunction.indexOf(keyCode) >= 0) {
+			stopEvent(event);
+		}
+		if (!event.repeat) {
 			// A press consumed by a listen is spent: it does not also reach the game on the next
 			// flush. Keyboard listening is answered here, on the DOM event — a frame or more
 			// before anything reads the input — so without this the press did both jobs. The

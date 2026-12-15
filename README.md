@@ -138,6 +138,15 @@ may *bind* the arrows and Enter for themselves. A game can free the arrows for a
 player (`preserveNavKeys: false`) and still have arrow-key menus — in `single` the fixed menu
 keys are live either way. `Esc` reaches the UI in both modes and under any flag.
 
+## Keys the game keeps for itself
+
+```ts
+cw.wrappedInit({ ..., reservedKeys: ['Tab'] }); // Tab opens the player list, in every match
+```
+
+No player can bind a reserved key: a rebind waits for another one, and `checkMapping` / `setMapping`
+refuse it. A button whose *factory* mapping is that key (a menu's `nextTab`) keeps it.
+
 ## Gamepad while the window is not focused
 
 ```ts

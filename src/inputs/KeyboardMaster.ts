@@ -81,6 +81,12 @@ export default class KeyboardMaster extends InputDeviceMaster implements IContro
 	public preserveNavKeys: boolean = true;
 
 	/**
+	 * Keys the game itself answers to, such as the one that opens its player list: no player may
+	 * bind them, and a listen passes them over. A button whose factory key is one of them keeps it.
+	 */
+	public reservedKeys: readonly string[] = [];
+
+	/**
 	 * True while the app is in {@link UIInputMode.single} — one person driving a menu. The fixed
 	 * menu keys are live then *whatever* `preserveNavKeys` says, because the two flags answer
 	 * different questions: `preserveNavKeys` decides whether a player may **bind** the arrows and
@@ -513,7 +519,11 @@ export default class KeyboardMaster extends InputDeviceMaster implements IContro
 					}
 				}
 			}
-		} else if (this.listenMode === listenStatus.anyKey && unlistenableKeys.indexOf(keyCode) === -1) {
+		} else if (
+			this.listenMode === listenStatus.anyKey &&
+			unlistenableKeys.indexOf(keyCode) === -1 &&
+			!this.reservedKeys.includes(keyCode)
+		) {
 			this.listenMode = listenStatus.none;
 			this.emit("listenKeyFromControllerIndex", keyCode);
 			return true;
@@ -578,6 +588,9 @@ export default class KeyboardMaster extends InputDeviceMaster implements IContro
 	public checkMapping(id: number, buttonName: string, keyCode: string): boolean {
 		if (ignoreKeys.indexOf(keyCode) !== -1) return false;
 		if (buttonName === "escape") return false;
+		if (this.reservedKeys.includes(keyCode) && ![this.defaultMapping[id]?.[buttonName]].flat().includes(keyCode)) {
+			return false;
+		}
 
 		// Reserved system keys can't be remapped (except keyboard 0 keeping its own default).
 		// Escape and info (STRUCT) are always reserved; arrows/Enter only while preserved.

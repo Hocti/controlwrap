@@ -4,6 +4,9 @@
 
 ### Added
 
+- **`reservedKeys`** (a `wrappedInit` option, readable as `cw.reservedKeys`) — keys the game itself
+  answers to, such as Tab for its player list. A rebind passes them over and `checkMapping` refuses
+  them, except for a button whose factory key it is.
 - **`cw.ignoreGamepadWhenWindowInactive`** (default **true**, also a `wrappedInit` option) — a
   gamepad is polled rather than delivered, so unlike the keyboard it kept driving a window that
   had lost focus: a pad resting on a button walked the menus of a game nobody was looking at, and

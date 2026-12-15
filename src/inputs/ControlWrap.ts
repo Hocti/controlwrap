@@ -120,6 +120,7 @@ export default class ControlWrap extends EventEmitter implements IControllerMast
 		mouse = false,
 		virtual = false,
 		preserveNavKeys = true,
+		reservedKeys = [],
 		ignoreGamepadWhenWindowInactive = true,
 	}: {
 		requirement: mappingRequirement;
@@ -133,6 +134,8 @@ export default class ControlWrap extends EventEmitter implements IControllerMast
 		 * Escape is always preserved regardless. See {@link setPreserveNavKeys}.
 		 */
 		preserveNavKeys?: boolean;
+		/** Keys no player may bind, because the game itself answers to them. See {@link reservedKeys}. */
+		reservedKeys?: readonly string[];
 		/**
 		 * Drop gamepad input while the window has no focus (default true).
 		 * See {@link ignoreGamepadWhenWindowInactive}.
@@ -141,6 +144,7 @@ export default class ControlWrap extends EventEmitter implements IControllerMast
 	}): void {
 		this.init({ keyboard: true, gamepad: true, virtual });
 		this.setPreserveNavKeys(preserveNavKeys);
+		this.keyboard.reservedKeys = [...reservedKeys];
 		this.ignoreGamepadWhenWindowInactive = ignoreGamepadWhenWindowInactive;
 		this.importRequirement(requirement);
 		this.setDefaultGamepadMapping(defaultGamePadmapping);
@@ -213,6 +217,15 @@ export default class ControlWrap extends EventEmitter implements IControllerMast
 	 */
 	public get preserveNavKeys(): boolean {
 		return (ControlWrap.masterRecord[ControlType.KEYBOARD] as KeyboardMaster).preserveNavKeys;
+	}
+
+	/** The keys `wrappedInit` was told to keep from players, for a rebind screen to show as taken. */
+	public get reservedKeys(): readonly string[] {
+		return this.keyboard.reservedKeys;
+	}
+
+	private get keyboard(): KeyboardMaster {
+		return ControlWrap.masterRecord[ControlType.KEYBOARD] as KeyboardMaster;
 	}
 
 	/**

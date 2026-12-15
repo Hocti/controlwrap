@@ -6,7 +6,7 @@ wrap all gamepad,keyboard,mouse input in one place, output as your custumized st
 
 -   for local-multi-play game made in HTML
 -   you don't need to know what's the raw input on keyboard or gamepad, the UI input `up` is from dpad or analog, all input are wrapped to you
--   by using [gamepad standardizer](https://github.com/Hocti/gamepad_standardizer), all controller even not a XInput standard, still wrapped as a standard controller
+-   by using [gamepad standardizer](https://github.com/Hocti/domgameui-gamepad-standardizer), all controller even not a XInput standard, still wrapped as a standard controller
 -   allow setting 1~4 players on keyboard, also each gamepad count as on player(max 4), total max 8 players. all keyboard players share "ESC" key as pause key
 -   Player's input grouped into ui/other, if your game key `attack` is `confirm` in UI, press it would appear in both side
 -   all UI input with justPress,Pressing,Repeat(for UI) 3 category

@@ -178,7 +178,21 @@ cwi.mainControllerIndex = 0;        // keyboard player 1
 // or cwi.mainControllerIndex = 100; // gamepad slot 1
 ```
 
-When main player changes, ControlWrap emits `changeLastInputIndex` with the new index and the new button layout (xbox / sony / nintendo / keyboard) — use this to swap button icons in the UI.
+**The main player is not "the device in hand".** `mainControllerIndex` is a claim, often made
+by the click that focused the window (keyboard 1), and it does not move when that player picks up
+a pad. The device to name in a hint is `lastInputIndex` — the last controller that pressed
+anything the UI heard — and ControlWrap emits `changeLastInputIndex` (with its button layout) when
+it changes. domgameui's `hintPlayerIndex()` already answers this; use it rather than reading
+either field.
+
+## Local seats and their names
+
+A local player is a **controller seat**: K1–K4, the keyboard seats in use
+(`getPlayerCountFromKeyboard()`), and G1–G4, the pads connected, in connection order. Each is
+called `Keyboard1`… / `Gamepad1`… until renamed. `localSeats()` lists the seats that exist now;
+`localSeatOf(index)` gives one controller's `{ code, defaultName, slot, … }` or undefined (a
+keyboard past the player count, an absent pad, a touch pad). Store a seat's name under its `slot`
+(0–7, fixed per code). Root AGENTS.md rule 28.
 
 ## Mapping at runtime
 

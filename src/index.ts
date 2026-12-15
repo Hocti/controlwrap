@@ -41,6 +41,8 @@ export {
 export { getPairFromBtnName, getPairFromUiBtnName } from "./inputs/uiPairing";
 
 export * from "./useful/InputHelper";
+// Local multiplayer: a player is a controller seat, K1–K4 and G1–G4, named Keyboard1… / Gamepad1….
+export * from "./useful/localSeats";
 export * from "./useful/fighterHelper";
 import pressHistory from "./useful/pressHistory";
 export { pressHistory };

@@ -7,7 +7,7 @@
 	"author": "Hocti",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/Hocti/domgameui-controlwrap.git"
+		"url": "git+https://github.com/Hocti/controlwrap.git"
 	},
 	"main": "./dist/controlwrap.mjs",
 	"module": "./dist/controlwrap.mjs",

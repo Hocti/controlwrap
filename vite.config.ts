@@ -1,7 +1,6 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
-import dts from 'vite-plugin-dts';
 import { vitestBase } from '@mono/configs/vitest.base';
 import repo from "./package.json" with { type: 'json' };
 
@@ -22,13 +21,6 @@ export default defineConfig(({ command, mode }) => {
 
   if (command === 'build') {
     return {
-      plugins: [
-        dts({
-          include: ['src/**/*.ts'],
-          rollupTypes: true,
-          bundledPackages: ['gamepad_standardizer']
-        })
-      ],
       build: {
         lib: {
           entry: 'src/index.ts',

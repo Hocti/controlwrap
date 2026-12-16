@@ -1,5 +1,7 @@
 # ControlWrap
 
+[![npm version](https://img.shields.io/npm/v/controlwrap.svg?logo=npm)](https://www.npmjs.com/package/controlwrap)
+
 wrap all gamepad,keyboard,mouse input in one place, output as your custumized standard's input format
 
 ## Rules
@@ -26,16 +28,18 @@ prepare you controller then [try here](https://hocti-demo.s3.ap-southeast-1.amaz
 npm install controlwrap
 ```
 
-or using jsdelivr
+or from jsDelivr, as an ES module
 
-```
-<script src="https://cdn.jsdelivr.net/npm/controlwrap@latest/dist/controlwrap.js"></script>
+```html
+<script type="module">
+import { ControlWrap } from "https://cdn.jsdelivr.net/npm/controlwrap@2/+esm";
+</script>
 ```
 
 ## how to use
 
 ```typescript
-import { ControlWrap } from "../dist/controlwrap.esm.js";
+import { ControlWrap } from "controlwrap";
 
 const cwi = ControlWrap.getInstance();
 

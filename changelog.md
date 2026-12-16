@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.1.0
+
+Replaces 2.0.1, which npm could not install: its manifest still held a `workspace:` range.
 
 ### Added
 
